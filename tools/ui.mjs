@@ -1,0 +1,12 @@
+// يفتح الموقع محليًا ويجرّب المسار كاملًا مع لقطات: node tools/ui.mjs [mobile|desktop]
+import {createRequire} from 'node:module';import path from 'node:path';import {fileURLToPath} from 'node:url';import os from 'node:os';
+const here=path.dirname(fileURLToPath(import.meta.url)),{chromium}=createRequire(path.join(here,'..','..','games','dana','package.json'))('playwright-core');
+const mob=process.argv[2]==='mobile',b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--ignore-gpu-blocklist']}),x=await b.newContext({viewport:mob?{width:390,height:844}:{width:1360,height:800},deviceScaleFactor:1,hasTouch:mob,isMobile:mob}),p=await x.newPage();
+p.on('console',m=>m.type()==='error'&&console.log('console:',m.text().slice(0,200)));p.on('pageerror',e=>console.log('ERR',e.message));let n=0;const shot=async(t,full)=>{await p.waitForTimeout(900);await p.screenshot({path:path.join(os.tmpdir(),'scn',`${mob?'m':'d'}${++n}.png`),fullPage:!!full});const w=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);console.log(n,t,w[0]>w[1]?'!! عرض زائد '+w:'ok')};
+await p.goto('http://localhost:8799/');await p.waitForSelector('#c3d.on',{timeout:30000});await shot('home');
+await p.click('a.btn');await shot('makes');await p.fill('#q','التيما');await shot('search');await p.click('[data-w=model]');await p.click('[data-v="2021"]');await shot('engine');await p.click('[data-w=eng]');await shot('odo');
+await p.fill('#o-km','١٨٣٠٠٠');await p.click('details summary');await p.fill('#l-oil','180000');await p.click('#of .btn');await p.waitForSelector('.hero');await p.waitForTimeout(1500);if(await p.$('dialog[open]')){await shot('signup');await p.click('[data-x]')}await shot('car');
+await p.click('.it [data-pick=gear]');await p.waitForTimeout(1500);await shot('gear');await p.click('#tools [data-do=boom]');await p.waitForTimeout(1200);await shot('boom');await p.click('#tools [data-do=boom]');
+await p.click('#card [data-done=gear]');await p.fill('#g-cost','35.5');await shot('log dialog');await p.click('dialog .btn');await p.waitForTimeout(300);
+await p.click('#tabs a:nth-child(2)');await shot('plan');await p.evaluate(()=>scrollTo(0,700));await shot('plan2');await p.click('#tabs a:nth-child(3)');await shot('log');await p.click('#tabs a:nth-child(4)');await p.fill('#b-ltft','-14').catch(()=>{});await shot('check',true);
+console.log(await p.evaluate(()=>localStorage.getItem('siyanati.v1').slice(0,700)));await b.close();

@@ -1,0 +1,6 @@
+<!doctype html><style>*{margin:0}body{background:#000}canvas{width:100vw;height:100vh;display:block}</style><canvas id="c"></canvas><script type="module">
+import {createScene} from '../js/car3d.js';const q=new URLSearchParams(location.search);const s=window.S3=createScene(c,{base:'../',spin:false,small:false});
+await s.setCar({model:q.get('m')||null,shape:q.get('sh')||null,body:q.get('b')||'sedan',layout:q.get('l')||'trans',fuel:q.get('f')||'petrol',trans:q.get('tr')||'cvt',drive:q.get('d')||'fwd',turbo:!!q.get('tb')});
+s.setStatus({gear:'late',plug:'late',cool:'late',bfluid:'late',oil:'ok',afilt:'soon',batt:'ok',brake:'ok',shock:'ok',belt:'ok',align:'ok',tire:'ok'});
+if(q.get('x'))s.explode(true);if(q.get('g'))s.xray(true);if(q.get('s'))s.select(q.get('s'));if(q.get('y'))s.look(+q.get('y'),q.get('p')?+q.get('p'):null);await s.setTime(q.get('t')||'night');s.snap();s.snap();window.done=1;
+</script>
